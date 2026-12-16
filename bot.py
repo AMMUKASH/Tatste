@@ -15,14 +15,13 @@ raw_owner_id = os.getenv("OWNER_ID", "").strip()
 OWNER_ID = int(raw_owner_id) if raw_owner_id.isdigit() else 0
 
 START_CAPTION = (
-    "✨ ᴜꜱᴇʀ ɪᴅ ʙᴏᴛ ✨\n\n"
-    "> ʜᴇʟʟᴏ {name}! ɪ ᴄᴀɴ ꜰᴇᴛᴄʜ ʏᴏᴜʀ ᴛᴇʟᴇɢʀᴀᴍ ᴜꜱᴇʀ ɪᴅ, ᴄʜᴀᴛ ɪᴅ, ᴀɴᴅ ᴀᴄᴄᴏᴜɴᴛ ᴅᴇᴛᴀɪʟꜱ ɪɴꜱᴛᴀɴᴛʟʏ.\n\n"
-    "📌 ᴄᴏᴍᴍᴀɴᴅꜱ:\n"
-    "• /start — ᴄʜᴇᴄᴋ ʙᴏᴛ ꜱᴛᴀᴛᴜꜱ\n"
-    "• /id — ɢᴇᴛ ᴜꜱᴇʀ & ᴄʜᴀᴛ ɪᴅ\n"
-    "• /info — ᴠɪᴇᴡ ᴘʀᴏꜰɪʟᴇ ᴅᴇᴛᴀɪʟꜱ\n\n"
-    "👑 ᴏᴡɴᴇʀ: {owner}\n"
-    "⚡ ᴘᴏᴡᴇʀᴇᴅ ʙʏ ɴᴏᴠᴀ"
+    "`NOVA USER ID ♪ NO ADS`\n"
+    "🆔 USER ID BOT 👀\n\n"
+    "▣ USER: {name}\n"
+    "▣ COMMANDS: /start · /id · /info\n"
+    "▣ OWNER: {owner}\n\n"
+    "---)----------------------\n"
+    "⚡ POWERED BY NOVA"
 )
 
 
@@ -31,19 +30,20 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     user = update.effective_user
-    display_name = user.first_name if user and user.first_name else "ᴜꜱᴇʀ"
+    display_name = user.first_name.upper() if user and user.first_name else "USER"
     caption = START_CAPTION.format(name=display_name, owner=OWNER_HANDLE)
 
     owner_url = f"https://t.me/{OWNER_HANDLE.lstrip('@')}" if OWNER_HANDLE.startswith("@") else SUPPORT_URL
 
     keyboard = InlineKeyboardMarkup(
         [
-            [InlineKeyboardButton("ᴜꜱᴇʀ ɪᴅ: ᴄʟɪᴄᴋ ꜰᴏʀ ɪɴꜰᴏ", callback_data="id_info")],
+            [InlineKeyboardButton("USER ID : CLICK FOR INFO", callback_data="id_info")],
             [
-                InlineKeyboardButton("ᴜᴘᴅᴀᴛᴇ", url=UPDATE_URL),
-                InlineKeyboardButton("ꜱᴜᴘᴘᴏʀᴛ", url=SUPPORT_URL),
+                InlineKeyboardButton("UPDATE", url=UPDATE_URL),
+                InlineKeyboardButton("SUPPORT", url=SUPPORT_URL),
             ],
-            [InlineKeyboardButton("ᴏᴡɴᴇʀ", url=owner_url)],
+            [InlineKeyboardButton("OWNER", url=owner_url)],
+            [InlineKeyboardButton("CONTROLS ?", callback_data="controls_help")],
         ]
     )
 
