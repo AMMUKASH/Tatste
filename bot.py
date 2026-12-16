@@ -1,7 +1,7 @@
 import asyncio
 import os
 from aiohttp import web
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9030431356:AAHAjZwnTwU0Evgj8oiGKwkt1gRkjHpemVo")
@@ -15,13 +15,15 @@ raw_owner_id = os.getenv("OWNER_ID", "").strip()
 OWNER_ID = int(raw_owner_id) if raw_owner_id.isdigit() else 0
 
 START_CAPTION = (
-    "`NOVA USER ID ♪ NO ADS`\n"
-    "🆔 USER ID BOT 👀\n\n"
-    "▣ USER: {name}\n"
-    "▣ COMMANDS: /start · /id · /info\n"
-    "▣ OWNER: {owner}\n\n"
-    "---)----------------------\n"
-    "⚡ POWERED BY NOVA"
+    "NOVA USER ID ♪ NO ADS\n"
+    "🆔 USER ID BOT\n\n"
+    "📋 Bot Details\n"
+    "• User: {name}\n"
+    "• Commands: /start · /id · /info\n"
+    "• Owner: {owner}\n"
+    "• Updates: {updates}\n"
+    "• Support: {support}\n\n"
+    "⚡ Powered by Nova"
 )
 
 
@@ -30,33 +32,22 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     user = update.effective_user
-    display_name = user.first_name.upper() if user and user.first_name else "USER"
-    caption = START_CAPTION.format(name=display_name, owner=OWNER_HANDLE)
-
-    owner_url = f"https://t.me/{OWNER_HANDLE.lstrip('@')}" if OWNER_HANDLE.startswith("@") else SUPPORT_URL
-
-    keyboard = InlineKeyboardMarkup(
-        [
-            [InlineKeyboardButton("USER ID : CLICK FOR INFO", callback_data="id_info")],
-            [
-                InlineKeyboardButton("UPDATE", url=UPDATE_URL),
-                InlineKeyboardButton("SUPPORT", url=SUPPORT_URL),
-            ],
-            [InlineKeyboardButton("OWNER", url=owner_url)],
-            [InlineKeyboardButton("CONTROLS ?", callback_data="controls_help")],
-        ]
+    display_name = user.first_name if user and user.first_name else "User"
+    caption = START_CAPTION.format(
+        name=display_name,
+        owner=OWNER_HANDLE,
+        updates=UPDATE_URL,
+        support=SUPPORT_URL,
     )
 
     if START_IMAGE.startswith("http"):
         await update.message.reply_photo(
             photo=START_IMAGE,
             caption=caption,
-            reply_markup=keyboard,
         )
     else:
         await update.message.reply_text(
             text=caption,
-            reply_markup=keyboard,
         )
 
 
